@@ -30,7 +30,6 @@
 \RequirePackage{notomath}            % math font
 \RequirePackage[sfdefault]{roboto}   % text font
 \RequirePackage[lining]{FiraMono}           % monospace font
-\RequirePackage[breakable,skins,raster]{tcolorbox} % boxes
 \RequirePackage[T1]{fontenc}      % for font encodings and compatibility
 \RequirePackage[style=verbose,backend=bibtex,citetracker=false,ibidtracker=false]{biblatex} % citations
 \RequirePackage{tikz}                % for background drawings
@@ -75,7 +74,10 @@
 \AddToHook{cmd/itemize/after}{\SMsetItemSep}
 \AddToHook{cmd/enumerate/after}{\SMsetItemSep}
 \setlength{\leftmargini}{10pt}  % left margin with lists
-\setlength{\abovecaptionskip}{0pt}
+\setlength{\leftmarginii}{\leftmargini}
+\setlength{\leftmarginiii}{\leftmargini}
+\setlength{\abovecaptionskip}{6pt}
+\pretocmd{\beamer@makecaption}{\nointerlineskip}{}{\ClassWarning{SMbeamer}{Could not patch captions}}
 \setlength{\belowcaptionskip}{0pt}
 \setbeamersize{%
   text margin left  = \sideMargin,
@@ -152,6 +154,7 @@
 \setbeamerfont{footnote}{size=\tiny}
 \setbeamerfont{institute}{size=\scriptsize, shape=\itshape}
 \setbeamerfont{date}{size=\small}
+\setbeamerfont{itemize/enumerate subbody}{size=\footnotesize}
 
 \setbeamerfont{bibliography item}{size=\tiny}
 \setbeamerfont{bibliography entry author}{size=\tiny}
@@ -181,10 +184,10 @@
       \vspace{\convertedLength{0.3cm}}% small margin below title
     \end{beamercolorbox}\nointerlineskip%
     \begin{beamercolorbox}[wd=\paperwidth,leftskip=\sideMargin,rightskip=\sideMargin,ht=3.25pt,sep=0pt,dp=0pt]{}%
-      \begin{tikzpicture}
-        \draw[colorAccent!50, line width=0.75pt,line cap=rect](0,0) -- (\textwidth,0);
-        \draw[black!4, line width=1.5pt,line cap=rect](0,-1pt) -- (\textwidth,-1pt);
-        \draw[black!2, line width=1.5pt,line cap=rect](0,-2.25pt) -- (\textwidth,-2.25pt);
+      \begin{tikzpicture}[trim left=0pt, trim right=\textwidth]
+        \draw[colorAccent!50, line width=0.75pt](0,0) -- (\textwidth,0);
+        \draw[black!4, line width=1.5pt](0,-1pt) -- (\textwidth,-1pt);
+        \draw[black!2, line width=1.5pt](0,-2.25pt) -- (\textwidth,-2.25pt);
       \end{tikzpicture}%
     \end{beamercolorbox}%
     \vspace*{\convertedLength{-0.5cm}}
@@ -199,25 +202,17 @@
 
 % Footline ---------------------------------------
 % Footline holds the page number.
+\newcommand{\SMframeNumberPrefix}{}
 \newcommand{\setFootline}{%
   \setbeamertemplate{footline}{%
     \begin{beamercolorbox}[wd=\paperwidth,right,rightskip=\rightMarginPageNumber,ht=\heightPageNumber,vmode]{}%
-      \footnotesize\color{colorPageNumber}\insertframenumber%
+      \footnotesize\color{colorPageNumber}\SMframeNumberPrefix\insertframenumber%
       \vspace{\bottomMargin}
     \end{beamercolorbox}%
   }%
 }
 
 \setFootline
-
-\newcommand{\setFootlineAppendix}{%
-  \setbeamertemplate{footline}{%
-    \begin{beamercolorbox}[wd=\paperwidth,right,rightskip=\rightMarginPageNumber,ht=\heightPageNumber,vmode]{}%
-      \footnotesize\color{colorPageNumber}A\insertframenumber%
-      \vspace{\bottomMargin}
-    \end{beamercolorbox}%
-  }%
-}
 
 
 % Title page -------------------------------------
@@ -228,19 +223,19 @@
   \begin{minipage}[c][\convertedLength{4.5cm}][c]{\textwidth}%
     \centering\inserttitlegraphic%
   \end{minipage}\par\nointerlineskip%
-  \begin{tikzpicture}
-    \draw[colorAccent, line width=1pt,line cap=rect](0,0) -- (\textwidth,0);
-    \draw[black!10, line width=1.5pt,line cap=rect](0,1.25pt) -- (\textwidth,1.25pt);
-    \draw[black!5, line width=1.5pt,line cap=rect](0,2.5pt) -- (\textwidth,2.5pt);
+  \begin{tikzpicture}[trim left=0pt, trim right=\textwidth]
+    \draw[colorAccent, line width=1pt](0,0) -- (\textwidth,0);
+    \draw[black!10, line width=1.5pt](0,1.25pt) -- (\textwidth,1.25pt);
+    \draw[black!5, line width=1.5pt](0,2.5pt) -- (\textwidth,2.5pt);
   \end{tikzpicture}\par\nointerlineskip%
   \begin{minipage}[c][\convertedLength{5cm}][c]{\textwidth}%
     \centering
     {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle}%
   \end{minipage}\par\nointerlineskip%
-  \begin{tikzpicture}
-    \draw[colorAccent, line width=1pt,line cap=rect](0,0) -- (\textwidth,0);
-    \draw[black!10, line width=1.5pt,line cap=rect](0,-1.25pt) -- (\textwidth,-1.25pt);
-    \draw[black!5, line width=1.5pt,line cap=rect](0,-2.5pt) -- (\textwidth,-2.5pt);
+  \begin{tikzpicture}[trim left=0pt, trim right=\textwidth]
+    \draw[colorAccent, line width=1pt](0,0) -- (\textwidth,0);
+    \draw[black!10, line width=1.5pt](0,-1.25pt) -- (\textwidth,-1.25pt);
+    \draw[black!5, line width=1.5pt](0,-2.5pt) -- (\textwidth,-2.5pt);
   \end{tikzpicture}\par\nointerlineskip%
   \begin{minipage}[c][\convertedLength{4.5cm}][c]{\textwidth}%
     \centering%
@@ -255,14 +250,27 @@
 
 
 % Captions ---------------------------------------
-\setbeamertemplate{caption}{\raggedright\insertcaption\par}  % style of caption
+\setbeamertemplate{caption}{\centering\insertcaption\par}  % style of caption
 
 
 % Footnotes --------------------------------------
 % Footnotes are printed just above the footline.
+
 \AtBeginEnvironment{frame}{\setcounter{footnote}{0}} % Restart counter at each frame
 
-\renewcommand{\footnoterule}{\kern-3pt\color{colorFootnoteSeparator}\hrule width 0.4\linewidth height 0.5pt\kern2pt}
+% Make footnotes go to the bottom of the frame also in columns and boxes
+\expandafter\patchcmd\csname beamerx@\string\footnote\endcsname%
+  {\setkeys{beamerfootnote}{#1}}%
+  {\setkeys{beamerfootnote}{frame,#1}}%
+  {}{\ClassWarning{SMbeamer}{Could not patch footnotes}}
+
+% Make footnotes without overlay specification (e.g. \footcite) appear together with their item, following \pause
+\expandafter\patchcmd\csname beamerx@\string\beamer@framefootnotetext\endcsname%
+  {\uncover#2}%
+  {\ifblank{#2}{\uncover<\value{beamerpauses}->}{\uncover#2}}%
+  {}{\ClassWarning{SMbeamer}{Could not patch footnotes with pauses}}
+
+\renewcommand{\footnoterule}{\kern-3pt\color{colorFootnoteSeparator}\hrule width \linewidth height 0.5pt\kern2pt}
 \setbeamertemplate{footnote}{
   \parindent 0pt\noindent\raggedright
   \usebeamerfont{footnote}\insertfootnotemark\,\insertfootnotetext\par
@@ -282,7 +290,6 @@
   \def\insertfootnotemark{\@makefnmark}%
   \usebeamertemplate***{footnote}
 }
-\let\oldfootcite\footcite
 \patchcmd{\blx@mkbibfootnote}{\unspace}{}{}{} % normally \footcite and \footnote removes the space before. This prevents it
 
 
@@ -294,7 +301,8 @@
 % Appendix ---------------------------------------
 \AddToHook{cmd/appendix/after}{%  % add custom code after \appendix
   \setFrameTitle%
-  \setFootlineAppendix%
+  \setFootline%
+  \renewcommand{\SMframeNumberPrefix}{A}%
 }
 
 

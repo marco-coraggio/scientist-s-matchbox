@@ -42,9 +42,9 @@
   },
 }
 \newcommand{\boxInfo}[1]{%
-  \raggedleft\begin{tcolorbox}[styleBoxInfo]%
+  {\raggedleft\begin{tcolorbox}[styleBoxInfo]%
     \scriptsize #1%
-  \end{tcolorbox}\par
+  \end{tcolorbox}\par}%
 }
 \newcommand{\boxTheorem}[2][]{%
   \begin{tcolorbox}[styleboxTheorem]%
@@ -56,12 +56,13 @@
   \end{tcolorbox}
 }
 \newcommand{\boxKey}[1]{%
-  \centering\begin{tcolorbox}[styleboxKey]%
+  {\centering\begin{tcolorbox}[styleboxKey]%
     \begin{varwidth}{0.8\textwidth}\centering\small%
     #1%
     \end{varwidth}
-  \end{tcolorbox}
+  \end{tcolorbox}\par}%
 }
+\newcommand{\inlineNote}[1]{\par{\scriptsize\color{colorTextLight}(#1)\par}}
 
 
 % Code boxes -------------------------------------
@@ -91,6 +92,16 @@
 }
 
 \lstnewenvironment{boxCode}[1][]{\lstset{#1}}{}  % an alias for lstlisting with options
+
+% Title of code boxes
+\def\lst@maketitle#1{%
+	\hbox to\linewidth{\hfill
+		\tcbox[tcbox raise base, arc=0mm, boxrule=\lst@framerulewidth, bottomrule=0pt,
+			boxsep=0.5pt, left=1.5pt, right=1.5pt, top=1.5pt, bottom=1.5pt,
+			colframe=colorFrameCode, colback=colorFrame, coltext=colorTextLight, fontupper=\tiny\ttfamily
+		]{\detokenize\expandafter{#1}}%
+		\hspace*{\dimexpr\lst@xrightmargin-\lst@framexrightmargin-\lst@frametextsep-\lst@framerulewidth}}% align with the box border
+	\prevdepth\z@\vskip-\lineskip}% no gap between tab and box
 
 \NewTotalTCBox{\inlineCode}{ O{} v }{verbatim, on line,
 	boxsep=2pt, left=0pt, right=0pt, top=0pt, bottom=0pt, arc=0mm, boxrule=0.75pt,
