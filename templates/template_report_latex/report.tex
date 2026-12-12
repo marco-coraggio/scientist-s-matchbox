@@ -2,7 +2,7 @@
 \newcommand{\myDocType}{Report}  % eg, Research report, Preprint, blank...
 \newcommand{\myAuthor}{%
   \styleAuthor Marco Coraggio\\
-  \styleAffiliation v2.3 | Part of \href{https://www.marco-coraggio.com/scientist-s-matchbox}{Scientist's Matchbox}
+  \styleAffiliation v2.4 | Part of \href{https://www.marco-coraggio.com/scientist-s-matchbox}{Scientist's Matchbox}
   \and
   \styleAuthor Author 2\\
   \styleAffiliation Affiliation author 2
@@ -36,7 +36,6 @@
   \textcopyright\ 2019 Marco Coraggio, \href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{CC BY-NC-SA} (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License).
 }
 \maketitle
-\thispagestyle{firstpage}  % apply page style for first page
 \begin{abstract}
   In this document, \dots
 \end{abstract}
@@ -51,6 +50,9 @@
 \label{sec:section_1}
 
 \cite{smith2024interesting}
+% Theorem-like environments (common numbering): theorem, definition, assumption, proposition,
+% lemma, corollary, problem, remark, conjecture. 
+% For new ones, add \newBoxedTheorem{name}{Name} in the preamble.
 \begin{theorem}[My theorem]
   \begin{equation}
     a = b
@@ -67,6 +69,7 @@ Transpose with ``\texttt{\textbackslash T}'': $x\T$ \par
 Upright math with ``\texttt{\textbackslash R\{\}}'': $\R{x}$ \par
 Operator with ``\texttt{\textbackslash ON\{\}}'': $\ON{x}$ \par
 Bold math with ``\texttt{\textbackslash B\{\}}'': $\B{x}$ \par
+Vectors and matrices with ``\texttt{\textbackslash vec\{\}}'', ``\texttt{\textbackslash mat\{\}}'': $\vec{v}$, $\mat{A}$ \par
 Mathbb with ``\texttt{\textbackslash BB\{\}}'': $\BB{X}$ \par
 Mathcal with ``\texttt{\textbackslash C\{\}}'': $\C{X}$ \par
 Absolute value with ``\texttt{\textbackslash abs\{\}}'': $\abs{x}$ \par
@@ -82,6 +85,8 @@ Important equation: \boxMath{x = a + b}.
 \paragraph{Paragraph} Text.
 
 \subparagraph{Subparagraph} Text.
+
+Placeholder text with ``\texttt{\textbackslash lipsum[1][1-2]}'' (paragraph 1, sentences 1--2): \lipsum[1][1-2]
 
 
 \begin{figure}[t]
@@ -154,7 +159,6 @@ Important equation: \boxMath{x = a + b}.
 
 
 % REFERENCES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\bibliographystyle{\bibliographyStyleName}
 \bibliography{res/references.bib}
 
 \end{document}

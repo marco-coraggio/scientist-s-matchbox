@@ -38,14 +38,15 @@
 
 
 % PACKAGES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\RequirePackage{etoolbox}       % \patchcmd
+
 % Text packages ----------------------------------
 \RequirePackage{newtxtext}      % text font, must be before math font
 \RequirePackage{newtxmath}      % font for math (loads amsmath itself)
 \RequirePackage[T1]{fontenc}    % font encodings and compatibility 
 \RequirePackage[shortlabels]{enumitem}  % better enumerate
 \RequirePackage[svgnames]{xcolor}       % colors
-\RequirePackage{soul}           % highlight, strikeout, not strictly required
-\RequirePackage{lipsum}         % automatic text blocks, not strictly required
+\RequirePackage{lipsum}                 % placeholder text
 
 
 % Figures packages -------------------------------
@@ -65,9 +66,8 @@
 \ifnum\isUseTightHeaders=1
 	\RequirePackage{titling}        % to use \droptitle
 \fi
-\RequirePackage{abstract}		      % custom abstract
+\RequirePackage[runin]{abstract}		      % custom abstract
 \RequirePackage[hidelinks]{hyperref}  % clickable cross-referencing
-\RequirePackage{datetime}		      % customize date format
 
 
 % Custom packages --------------------------------
@@ -96,9 +96,6 @@
 		includefoot,     % include space for a footer
 	}
 	\setlength{\columnsep}{5mm}  % column separation width
-	% Make tables footnotesize
-	\let\oldtabular\tabular
-	\renewcommand{\tabular}{\footnotesize\oldtabular}
 \else
 	\geometry{
 		top    = 1cm,    % top margin
@@ -115,6 +112,7 @@
 
 % Colors -----------------------------------------
 \hypersetup{  % set hyperlinks color
+  pdftitle = {\myTitle},
   colorlinks,
   linkcolor = {colorLink},
   citecolor = {colorLink},
@@ -124,7 +122,7 @@
 
 % Headers and Footers ----------------------------
 \providecommand{\myHeaderAuthorTitle}{\myTitle} % default header content, can be redefined in main document preamble
-\newdateformat{myDateFormat}{\THEDAY \ \monthname[\THEMONTH] \THEYEAR}
+\renewcommand{\today}{\the\day\ \ifcase\month\or January\or February\or March\or April\or May\or June\or July\or August\or September\or October\or November\or December\fi\ \the\year}
 \pagestyle{fancy} % enables custom headers/footers
 
 \renewcommand{\headrulewidth}{0.4pt}
@@ -133,34 +131,17 @@
 \let\oldfootrule\footrule
 \renewcommand{\headrule}{{\color{colorAccent}\oldheadrule}}
 \renewcommand{\footrule}{{\color{colorAccent}\oldfootrule}}
-%
-\lhead{\sffamily \footnotesize \itshape \myHeaderAuthorTitle}
-\chead{}
-\rhead{}
-%
-\lfoot{}
-\cfoot{\sffamily\footnotesize \thepage}
-\rfoot{}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\itshape\myHeaderAuthorTitle}
+\fancyfoot[C]{\sffamily\footnotesize\thepage}
 
 \fancypagestyle{firstpage}{  % page style for first page
 	\fancyhf{}
-	\lhead{\sffamily \footnotesize \myDocType}
-	\chead{}
-	\ifnum\dateMode=0
-		\rhead{\sffamily \footnotesize}
-	\else\ifnum\dateMode=1
-		\rhead{\sffamily \footnotesize \myDateFormat\today}
-	\else\ifnum\dateMode=2
-		\rhead{\sffamily \footnotesize \fixedDate}
-	\else
-		\GenericError{}{Value of \protect\dateMode\space is not acceptable}{}{}
-	\fi\fi\fi
-	\lfoot{}
-	\cfoot{\sffamily\footnotesize \thepage}
-  \rfoot{}
-	\renewcommand{\headrulewidth}{0.4pt}
-	\renewcommand{\footrulewidth}{0.4pt}
+	\fancyhead[L]{\sffamily\footnotesize\myDocType}
+	\fancyhead[R]{\sffamily\footnotesize\ifcase\dateMode\or\today\or\fixedDate\fi}
+	\fancyfoot[C]{\sffamily\footnotesize\thepage}
 }
+\AddToHook{cmd/maketitle/after}{\thispagestyle{firstpage}}
 
 
 % Section titling --------------------------------
@@ -191,36 +172,26 @@
 
 
 % Abstract formatting ----------------------------
-\renewcommand{\abstractname}{}      % clear abstract title
-\renewcommand{\absnamepos}{empty}   % default: 'center'
-\renewcommand{\absrightindent}{0cm}
-\renewcommand{\absleftindent}{0cm}
-\renewcommand{\abstitleskip}{0ex}
-
-\let\oldabstract\abstract
-\let\oldendabstract\endabstract
-
-\renewenvironment{abstract}{%
-  \oldabstract%
-  \noindent\normalsize{\color{colorAccent}{\textsf{\textbf{Abstract.}\hspace{\runinsep}}}}%
-}{%
-  \oldendabstract%
-	\vspace{3ex}%
-}
+\setlength{\absleftindent}{0pt}
+\setlength{\absrightindent}{0pt}
+\setlength{\abstitleskip}{-\parindent}
+\renewcommand{\abstractnamefont}{\normalfont\sffamily\bfseries\color{colorAccent}}
+\renewcommand{\abstracttextfont}{\normalfont}
+\abslabeldelim{.\hspace{\runinsep}}
+\AddToHook{env/abstract/after}{\addvspace{5ex}}
 
 
 % Citations --------------------------------------
 \ifnum\bibStyleMode=0       % numbered references
 	\RequirePackage[numbers]{natbib}
 	\newcommand{\bibliographyStyleName}{IEEEtran}
-\else\ifnum\bibStyleMode=1  % author-year references
+\else                       % author-year references
 	\RequirePackage[square]{natbib}
 	\newcommand{\bibliographyStyleName}{IEEEtranSN}
-	\renewcommand{\cite}{\citep} 
-\else
-	\GenericError{}{Value of \protect\bibStyleMode\space is not acceptable}{}{}
-\fi\fi
+	\renewcommand{\cite}{\citep}
+\fi
 \setlength{\bibsep}{0pt plus 0.3ex}  % separation between references
+\AtBeginDocument{\bibliographystyle{\bibliographyStyleName}}
 
 
 % FRONT MATTER %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -236,8 +207,9 @@
 \renewcommand{\thanks}[1]{\protected@xdef\@thanks{\@thanks\protect\SMarticle@thanks{#1}}}  % thanks note without mark
 \newcommand{\SMarticle@thanks}[1]{{\renewcommand{\@makefntext}[1]{\noindent##1}\footnotetext{#1}}}
 
-% Remove space for date if blank
-\ifx\@date\empty
-\patchcmd{\@maketitle}{{\@bspredate \@date \@bspostdate} \maketitlehookd \par \vskip 1.5em}{\vskip 0.5em}{}{}  % with titling (tightheaders)
-\patchcmd{\@maketitle}{\vskip 1em{\large \@date}\end{center}\par\vskip 1.5em}{\end{center}\par\vskip 0.5em}{}{}  % without titling
+% Remove space for the (empty) date
+\ifnum\isUseTightHeaders=1  % \@maketitle of titling
+	\patchcmd{\@maketitle}{{\@bspredate \@date \@bspostdate} \maketitlehookd \par \vskip 1.5em}{\vskip 0.5em}{}{\ClassWarning{SMarticle}{Could not remove the space for the date}}
+\else                       % \@maketitle of article
+	\patchcmd{\@maketitle}{\vskip 1em{\large \@date}\end{center}\par\vskip 1.5em}{\end{center}\par\vskip 0.5em}{}{\ClassWarning{SMarticle}{Could not remove the space for the date}}
 \fi

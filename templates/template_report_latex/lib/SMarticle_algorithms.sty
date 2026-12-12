@@ -1,14 +1,15 @@
 ﻿% PACKAGES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \RequirePackage[ruled,vlined,linesnumbered]{algorithm2e}  % algorithms
 \RequirePackage[svgnames]{xcolor}       % colors
+\RequirePackage{etoolbox}               % \patchcmd
 
 
 % ALGORITHMS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Remove right hand margin in algorithm (might need \RequirePackage{etoolbox})
+% Remove right hand margin in algorithm
 \patchcmd{\@algocf@start}% <cmd>
   {-1.5em}% <search>
   {0pt}% <replace>
-  {}{}% <success><failure>
+  {}{\PackageWarning{SMarticle_algorithms}{Could not remove the right margin of algorithms}}% <success><failure>
 
 \SetKwComment{tcc}{ {$\triangleright$} }{}  % comment C style
 \SetKwComment{tcp}{ {$\triangleright$} }{}  % comment C++ style
