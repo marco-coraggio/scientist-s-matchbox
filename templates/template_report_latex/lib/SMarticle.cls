@@ -12,9 +12,9 @@
 \DeclareOption{onecolumn}{\def\clsOptNumCols{onecolumn}}
 \DeclareOption{twocolumn}{\def\clsOptNumCols{twocolumn}}
 
-\def\isUseThightHeaders{0}
-\DeclareOption{looseheaders}{\def\isUseThightHeaders{0}}
-\DeclareOption{thightheaders}{\def\isUseThightHeaders{1}}
+\def\isUseTightHeaders{0}
+\DeclareOption{looseheaders}{\def\isUseTightHeaders{0}}
+\DeclareOption{tightheaders}{\def\isUseTightHeaders{1}}
 
 \def\dateMode{1}
 \DeclareOption{nodate}{\def\dateMode{0}}
@@ -40,7 +40,7 @@
 % PACKAGES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Text packages ----------------------------------
 \RequirePackage{newtxtext}      % text font, must be before math font
-\RequirePackage{newtxmath}      % font for math. must be called after amsmath
+\RequirePackage{newtxmath}      % font for math (loads amsmath itself)
 \RequirePackage[T1]{fontenc}    % font encodings and compatibility 
 \RequirePackage[shortlabels]{enumitem}  % better enumerate
 \RequirePackage[svgnames]{xcolor}       % colors
@@ -62,7 +62,7 @@
 \RequirePackage{geometry}         % change margins
 \RequirePackage{fancyhdr}         % custom headers/footers
 \RequirePackage{titlesec}         % custom section titles
-\ifnum\isUseThightHeaders=1
+\ifnum\isUseTightHeaders=1
 	\RequirePackage{titling}        % to use \droptitle
 \fi
 \RequirePackage{abstract}		      % custom abstract
@@ -86,16 +86,7 @@
 
 
 % Layout -----------------------------------------
-\ifnum\pdfstrcmp{\clsOptNumCols}{onecolumn}=0
-	\geometry{
-		top    = 1cm,    % top margin
-		bottom = 1cm,  % bottom margin
-		left   = 4cm,    % left margin
-		right  = 4cm,    % right margin
-		includehead,     % include space for a header
-		includefoot,     % include space for a footer
-	}
-\else\ifnum\pdfstrcmp{\clsOptNumCols}{twocolumn}=0
+\if@twocolumn
 	\geometry{
 		top = 1cm,       % top margin
 		bottom = 1cm,  % bottom margin
@@ -109,8 +100,15 @@
 	\let\oldtabular\tabular
 	\renewcommand{\tabular}{\footnotesize\oldtabular}
 \else
-  \GenericError{}{Value of \protect\numCols\space is not acceptable}{}{}
-\fi\fi
+	\geometry{
+		top    = 1cm,    % top margin
+		bottom = 1cm,  % bottom margin
+		left   = 4cm,    % left margin
+		right  = 4cm,    % right margin
+		includehead,     % include space for a header
+		includefoot,     % include space for a footer
+	}
+\fi
 \newlength{\runinsep}\setlength{\runinsep}{0.8em}
 \setlist{noitemsep,topsep=0.5ex}     % for itemize and enumerate
 
@@ -167,8 +165,8 @@
 
 % Section titling --------------------------------
 \titleformat{\part}[display]{\centering\sffamily\Huge\bfseries}{\textsc{\partname}\thepart\\ \vspace*{1ex}{\Huge\color{colorAccent}------ $\cdot$ ------}}{1.2ex}{\huge}
-\titleformat{\chapter}{\sffamily\bfseries\Huge\color{colorAccent}}{\thechapter \	}{10pt}{}
-\ifnum\isUseThightHeaders=1
+% \titleformat{\chapter}{\sffamily\bfseries\Huge\color{colorAccent}}{\thechapter \	}{10pt}{}
+\ifnum\isUseTightHeaders=1
 	\titleformat*{\section}{\centering\large\sffamily\color{colorAccent}}
 	\titleformat*{\subsection}{\sffamily\color{colorAccent}}
 	\titlespacing\section{0pt}{3ex}{1ex}
@@ -230,14 +228,16 @@
 \newcommand{\styleAffiliation}{\color{colorAccent}\small \sffamily \itshape}
 
 \title{\color{colorAccent}{\Huge \sffamily \myTitle}}%
-\ifnum\isUseThightHeaders=1
+\ifnum\isUseTightHeaders=1
 	\setlength{\droptitle}{-7ex}	% remove space above title
 \fi
 \author{\myAuthor}
 \date{}
-\renewcommand\footnotemark{}
+\renewcommand{\thanks}[1]{\protected@xdef\@thanks{\@thanks\protect\SMarticle@thanks{#1}}}  % thanks note without mark
+\newcommand{\SMarticle@thanks}[1]{{\renewcommand{\@makefntext}[1]{\noindent##1}\footnotetext{#1}}}
 
 % Remove space for date if blank
 \ifx\@date\empty
-\patchcmd{\@maketitle}{{\@bspredate \@date \@bspostdate} \maketitlehookd \par \vskip 1.5em}{\vskip 0.5em}{}{}
+\patchcmd{\@maketitle}{{\@bspredate \@date \@bspostdate} \maketitlehookd \par \vskip 1.5em}{\vskip 0.5em}{}{}  % with titling (tightheaders)
+\patchcmd{\@maketitle}{\vskip 1em{\large \@date}\end{center}\par\vskip 1.5em}{\end{center}\par\vskip 0.5em}{}{}  % without titling
 \fi

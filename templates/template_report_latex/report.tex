@@ -2,7 +2,7 @@
 \newcommand{\myDocType}{Report}  % eg, Research report, Preprint, blank...
 \newcommand{\myAuthor}{%
   \styleAuthor Marco Coraggio\\
-  \styleAffiliation v2.2 | Part of \href{https://www.marco-coraggio.com/scientist-s-matchbox}{Scientist's Matchbox}
+  \styleAffiliation v2.3 | Part of \href{https://www.marco-coraggio.com/scientist-s-matchbox}{Scientist's Matchbox}
   \and
   \styleAuthor Author 2\\
   \styleAffiliation Affiliation author 2
@@ -21,7 +21,7 @@
 
 % Options guide
 % - all options in article class (new default: a4paper)
-% - headers: looseheaders (default), thightheaders
+% - headers: looseheaders (default), tightheaders
 % - date: todaydate (default), nodate, fixeddate (requires \fixedDate)
 % - bibliography style: numberrefs (IEEEtran; default), authorrefs (IEEEtranSN). Note when changing from numberrefs to authorrefs, it may be necessary to run latexmk twice or delete the .bbl file.
 
@@ -31,9 +31,8 @@
 \thanks{%
   This work was in part supported by\dots\\
   %
-  N.~Surname is with the University of\dots (email@domain.it).
   N.~Surname is with the University of\dots (email@domain.it).\\
-  \\
+  N.~Surname is with the University of\dots (email@domain.it).\par\medskip
   \textcopyright\ 2019 Marco Coraggio, \href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{CC BY-NC-SA} (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License).
 }
 \maketitle
@@ -62,7 +61,7 @@
   Trivial!
 \end{proof}
 
-Imaginary unit with ``\texttt{\textbackslash imaginary}'': $\imaginary$ \par
+Imaginary unit with ``\texttt{\textbackslash imagunit}'': $\imagunit$ \par
 Euler number with ``\texttt{\textbackslash euler}'': $\euler$ \par
 Transpose with ``\texttt{\textbackslash T}'': $x\T$ \par
 Upright math with ``\texttt{\textbackslash R\{\}}'': $\R{x}$ \par
@@ -146,7 +145,6 @@ Important equation: \boxMath{x = a + b}.
     \lIf{$a <1 $}{something, referencing instruction \ref{line:a}} % l makes loop in one line
   }
   \BlankLine
-  \setcounter{AlgoLine}{0}
   %
   \Fn{\myKwFun{myargs}}{
       do something\;
@@ -169,15 +167,9 @@ Important equation: \boxMath{x = a + b}.
 
 
 % Appendices and acknowledgment ------------------
-% do not use \section anymore after \appendix, only \section* is possibly needed. If single appendix:
-%\appendix[Proof of the Zonklar Equations]
-% or
-%\appendix  % for no appendix heading
-
-% If more than one appendix
-%\appendices
-%\section{Proof of the First Zonklar Equation}
-%\section{}
+% Appendices: after \appendix, sections are numbered A, B, ...
+%\appendix
+%\section{Proof of the first equation}
 
 % use section* for acknowledgment
 %\section*{Acknowledgment}
