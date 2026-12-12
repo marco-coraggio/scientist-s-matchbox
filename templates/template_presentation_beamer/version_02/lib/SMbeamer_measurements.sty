@@ -24,9 +24,7 @@
 \setlength{\rightMarginPageNumber}{\convertedLength{0.5cm}}
 
 \newlength{\heightPageNumber}
+\setlength{\heightPageNumber}{\convertedLength{0.3cm}}
 
-\ifbeamer@centered % [c] or none was given as class option
-	\setlength{\heightPageNumber}{\convertedLength{1.5cm}}
-\else % [t] was given
-	\setlength{\heightPageNumber}{\convertedLength{0.3cm}}
-\fi
+\newlength{\centerBottomMargin}
+\setlength{\centerBottomMargin}{\convertedLength{1.2cm}}

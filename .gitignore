@@ -1,8 +1,10 @@
 ﻿templates/template_presentation_beamer/version_01/tmp/
 templates/template_presentation_beamer/version_01/*.synctex.gz
+templates/template_presentation_beamer/version_01/presentation.pdf
 
 templates/template_presentation_beamer/version_02/tmp/
 templates/template_presentation_beamer/version_02/*.synctex.gz
+templates/template_presentation_beamer/version_02/presentation.pdf
 
 templates/template_report_latex/tmp/
 templates/template_report_latex/*.synctex.gz

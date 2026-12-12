@@ -82,6 +82,28 @@
   text margin right = \sideMargin
   }
 
+% With [c]: same margin between title and text as [t], and a bottom margin to center the content
+\newdimen\SMbeamer@minTopSkip  % minimum space between title and content in [t] frames (rigid: without the stretch of [t])
+\begingroup
+  \setkeys{beamerframe}{t}%                               apply [t] momentarily
+  \global\SMbeamer@minTopSkip=\beamer@frametopskip\relax% save margin
+\endgroup
+\apptocmd{\KV@beamerframe@c}{%                            append to the [c] option:
+  \advance\beamer@frametopskip\SMbeamer@minTopSkip\relax% add margin above content
+  \advance\beamer@framebottomskip\SMbeamer@minTopSkip%    add margin below content (to keep centering)
+    minus\SMbeamer@minTopSkip\relax%                      ...this can shrink to 0 when frame is full
+  \ifbeamer@plainframe\else%                              if not in plain frames (which have no footline):
+    \advance\beamer@framebottomskip\dimexpr\centerBottomMargin\relax% add bottom margin for centering
+      minus\dimexpr\centerBottomMargin\relax%             ...this can shrink to 0 when the frame is full
+  \fi%
+}{}{\ClassWarning{SMbeamer}{Could not patch the [c] frame option}}
+\apptocmd{\KV@beamerframe@plain}{%                        append to the [plain] option:
+  \ifdim\beamer@framebottomskip>\SMbeamer@minTopSkip%     if the bottom margin for centering was added (we modify [c] to do it)
+    \advance\beamer@framebottomskip-\dimexpr\centerBottomMargin\relax% remove it
+      minus-\dimexpr\centerBottomMargin\relax%
+  \fi%
+}{}{\ClassWarning{SMbeamer}{Could not patch the [plain] frame option}}
+
 % Fixes bad spacing after math environments
 \AfterEndEnvironment{displaymath}{\par}
 \AfterEndEnvironment{equation}{\par}
@@ -95,6 +117,7 @@
 
 \setbeamertemplate{section in toc}[sections numbered]
 
+\newcommand{\groupskip}{\bigskip}
 
 % Font colors ------------------------------------
 \setbeamercolor{normal text}{fg=colorText, bg=colorFrame}
@@ -175,12 +198,10 @@
 
 
 % Footline ---------------------------------------
-% Footline used also to count as bottom margin
+% Footline holds the page number.
 \newcommand{\setFootline}{%
   \setbeamertemplate{footline}{%
-    \begin{beamercolorbox}[wd=\paperwidth,right,rightskip=\rightMarginPageNumber,ht=\heightPageNumber,vmode]{}% \heightPageNumber changes depending on [c] or [t] option
-      % Footnote is always printed above the footline.
-      % If [t] is given, footline height can be put to 0 so that footnote is printed at the bottom of the frame. Otherwise, if [c] is given, footline height must be > 0, because footline height is used to center the text in the frame. This will cause the footnote not to be printed at the bottom of the frame.
+    \begin{beamercolorbox}[wd=\paperwidth,right,rightskip=\rightMarginPageNumber,ht=\heightPageNumber,vmode]{}%
       \footnotesize\color{colorPageNumber}\insertframenumber%
       \vspace{\bottomMargin}
     \end{beamercolorbox}%
@@ -238,6 +259,7 @@
 
 
 % Footnotes --------------------------------------
+% Footnotes are printed just above the footline.
 \AtBeginEnvironment{frame}{\setcounter{footnote}{0}} % Restart counter at each frame
 
 \renewcommand{\footnoterule}{\kern-3pt\color{colorFootnoteSeparator}\hrule width 0.4\linewidth height 0.5pt\kern2pt}

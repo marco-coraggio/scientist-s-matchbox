@@ -1,6 +1,6 @@
 % DOCUMENT INFO %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newcommand{\myTitle}{Template for presentations in \LaTeX}
-\newcommand{\myAuthor}{Marco Coraggio | v2.3 | Part of \href{https://github.com/marco-coraggio/scientist-s-matchbox}{Scientist's Matchbox}}
+\newcommand{\myAuthor}{Marco Coraggio | v2.4 | Part of \href{https://github.com/marco-coraggio/scientist-s-matchbox}{Scientist's Matchbox}}
 \newcommand{\myInstitution}{Affiliation \ \ (Based on the \href{https://github.com/matze/mtheme}{Metropolis} beamer theme by Matthias Vogelgesang)}
 \newcommand{\myEventAndDate}{Name of the event or location --- 99 Month 2099}
 \newcommand{\myLogo}{\href{https://github.com/marco-coraggio/scientist-s-matchbox}{\includegraphics[height=1cm]{logo_title_scientist's_matchbox.png}}}
@@ -37,7 +37,9 @@
 
 \begin{frame}[fragile]{Writing tools}  % fragile useful for verbatim
   \begin{itemize}
-    \item \alert{Important text.}
+    \item \alert{Important text with \texttt{\textbackslash alert}.}
+    \groupskip
+    \item Add vertical space between items with \texttt{\textbackslash groupskip}.
     \item \begin{verbatim}verbatim: \documentclass{beamer} \end{verbatim}
   \end{itemize}
   %
@@ -138,7 +140,7 @@
 
 \begin{frameBorders}
   \centering%
-  \textit{Thank you for your attention.}
+  \color{colorAccent}{\textit{Thank you for your attention.}}
   
   {\small \color{colorAccentLight}\textit{marcocoraggio@live.com}}
 \end{frameBorders}
