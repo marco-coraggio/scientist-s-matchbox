@@ -23,15 +23,23 @@
 \ProcessOptions\relax
 \LoadClass[\clsOptFontSize,aspectratio=169,onlytextwidth]{beamer}
 \usetheme{metropolis}
+\metroset{   % theme settings
+  sectionpage = simple, % without progression bar
+  block       = fill,   % colored boxes by the theme
+  numbering   = none,   % I redefined numbering
+}
 
 
 % PACKAGES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\RequirePackage{etoolbox}            % \patchcmd, \AfterEndEnvironment
+
 % Text packages ----------------------------------
 \RequirePackage{notomath}            % math font
 \RequirePackage[sfdefault]{roboto}   % text font
 \RequirePackage[lining]{FiraMono}           % monospace font
 \RequirePackage[T1]{fontenc}      % for font encodings and compatibility
 \RequirePackage[style=verbose,backend=bibtex,citetracker=false,ibidtracker=false]{biblatex} % citations
+\DeclareFieldFormat{bibhypertarget}{#1}  % no link targets on citations: avoids duplicate-destination warnings; not needed with citetracker=false (remove this line if citetracker is enabled)
 \RequirePackage{tikz}                % for background drawings
 
 
@@ -56,27 +64,22 @@
 % Various settings -------------------------------
 \graphicspath{{figures/}}       % set images directory
 \usefonttheme[onlymath]{serif}  % use serif font for math
-\metroset{   % theme settings
-  sectionpage = simple, % without progression bar
-  block       = fill,   % colored boxes by the theme
-  numbering   = none,   % I redefined numbering
-}
 
 
 % Layout -----------------------------------------
-\setlength{\parskip}{0.7ex}
+\setlength{\parskip}{\fontScaled{4.4pt}}
 \newcommand{\SMsetItemSep}{%
   \ifnum\@listdepth>\@ne % if nested list
     \setlength{\itemsep}{\topsep}%
   \else
-    \setlength{\itemsep}{0.7ex}%
+    \setlength{\itemsep}{\fontScaled{4.4pt}}%
   \fi}
 \AddToHook{cmd/itemize/after}{\SMsetItemSep}
 \AddToHook{cmd/enumerate/after}{\SMsetItemSep}
-\setlength{\leftmargini}{10pt}  % left margin with lists
+\setlength{\leftmargini}{\fontScaled{10pt}}  % left margin with lists
 \setlength{\leftmarginii}{\leftmargini}
 \setlength{\leftmarginiii}{\leftmargini}
-\setlength{\abovecaptionskip}{6pt}
+\setlength{\abovecaptionskip}{\fontScaled{6pt}}
 \pretocmd{\beamer@makecaption}{\nointerlineskip}{}{\ClassWarning{SMbeamer}{Could not patch captions}}
 \setlength{\belowcaptionskip}{0pt}
 \setbeamersize{%
@@ -106,7 +109,7 @@
   \fi%
 }{}{\ClassWarning{SMbeamer}{Could not patch the [plain] frame option}}
 
-% Fixes bad spacing after math environments
+% Paragraph break after displayed equations: avoids a large gap when a list follows
 \AfterEndEnvironment{displaymath}{\par}
 \AfterEndEnvironment{equation}{\par}
 \AfterEndEnvironment{equation*}{\par}
@@ -119,7 +122,7 @@
 
 \setbeamertemplate{section in toc}[sections numbered]
 
-\newcommand{\groupskip}{\bigskip}
+\newcommand{\groupskip}{\vspace{\fontScaled{\bigskipamount}}}
 
 % Font colors ------------------------------------
 \setbeamercolor{normal text}{fg=colorText, bg=colorFrame}
@@ -179,9 +182,9 @@
   \setbeamertemplate{frametitle}{\nointerlineskip%
     \begin{beamercolorbox}[wd=\paperwidth,sep=0pt,leftskip=\sideMargin,rightskip=\sideMargin,vmode]{}%
       \vspace{\topMargin}% margin between top and title
-      \vspace{\convertedLength{0.3cm}}% small margin above title
+      \vspace{\frameTitleMargin}% small margin above title
       \vphantom{Ag}\insertframetitle% vphantom to ensure consistent vertical space
-      \vspace{\convertedLength{0.3cm}}% small margin below title
+      \vspace{\frameTitleMargin}% small margin below title
     \end{beamercolorbox}\nointerlineskip%
     \begin{beamercolorbox}[wd=\paperwidth,leftskip=\sideMargin,rightskip=\sideMargin,ht=3.25pt,sep=0pt,dp=0pt]{}%
       \begin{tikzpicture}[trim left=0pt, trim right=\textwidth]
@@ -190,7 +193,7 @@
         \draw[black!2, line width=1.5pt](0,-2.25pt) -- (\textwidth,-2.25pt);
       \end{tikzpicture}%
     \end{beamercolorbox}%
-    \vspace*{\convertedLength{-0.5cm}}
+    \vspace*{\frameTitleBelowCorrection}
   }%
 }
 \setFrameTitle  % set the frametitle template for all frames
@@ -220,7 +223,7 @@
   \drawBorders%
   \ifbeamer@centered\else\vfill\fi  % if [t] class option is given, to center the slide
   \centering%
-  \begin{minipage}[c][\convertedLength{4.5cm}][c]{\textwidth}%
+  \begin{minipage}[c][\titlePageLogoHeight][c]{\textwidth}%
     \centering\inserttitlegraphic%
   \end{minipage}\par\nointerlineskip%
   \begin{tikzpicture}[trim left=0pt, trim right=\textwidth]
@@ -228,7 +231,7 @@
     \draw[black!10, line width=1.5pt](0,1.25pt) -- (\textwidth,1.25pt);
     \draw[black!5, line width=1.5pt](0,2.5pt) -- (\textwidth,2.5pt);
   \end{tikzpicture}\par\nointerlineskip%
-  \begin{minipage}[c][\convertedLength{5cm}][c]{\textwidth}%
+  \begin{minipage}[c][\titlePageTitleHeight][c]{\textwidth}%
     \centering
     {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle}%
   \end{minipage}\par\nointerlineskip%
@@ -237,12 +240,12 @@
     \draw[black!10, line width=1.5pt](0,-1.25pt) -- (\textwidth,-1.25pt);
     \draw[black!5, line width=1.5pt](0,-2.5pt) -- (\textwidth,-2.5pt);
   \end{tikzpicture}\par\nointerlineskip%
-  \begin{minipage}[c][\convertedLength{4.5cm}][c]{\textwidth}%
+  \begin{minipage}[c][\titlePageAuthorHeight][c]{\textwidth}%
     \centering%
     {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}%
-    \vspace{\convertedLength{0.2cm}}%
+    \vspace{\titlePageAuthorInstituteSkip}%
     {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}%    
-    \vspace{\convertedLength{0.65cm}}%    
+    \vspace{\titlePageInstituteDateSkip}%
     {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}%
   \end{minipage}\par%
   \ifbeamer@centered\else\vfill\fi
@@ -290,7 +293,7 @@
   \def\insertfootnotemark{\@makefnmark}%
   \usebeamertemplate***{footnote}
 }
-\patchcmd{\blx@mkbibfootnote}{\unspace}{}{}{} % normally \footcite and \footnote removes the space before. This prevents it
+\patchcmd{\blx@mkbibfootnote}{\unspace}{}{}{\ClassWarning{SMbeamer}{Could not patch footnote citations}} % normally \footcite and \footnote removes the space before. This prevents it
 
 
 % Bibliography -----------------------------------
@@ -299,6 +302,7 @@
 
 
 % Appendix ---------------------------------------
+\pdfstringdefDisableCommands{\let\translate\@firstofone}  % \appendix bookmark
 \AddToHook{cmd/appendix/after}{%  % add custom code after \appendix
   \setFrameTitle%
   \setFootline%

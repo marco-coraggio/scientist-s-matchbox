@@ -12,9 +12,9 @@
 \tcbset{  % define styles
   styleBoxInfo/.style={
     enhanced,
-    top=0.6mm, bottom=0.6mm, left=0.6mm, right=0.6mm,
+    boxsep=\fontScaled{2.85pt}, top=\fontScaled{1.7pt}, bottom=\fontScaled{1.7pt}, left=\fontScaled{1.7pt}, right=\fontScaled{1.7pt},
     boxrule=0.5pt,
-    arc=0mm,
+    arc=0pt,
     colframe=colorBoxInfo, coltext=colorTextLight,
     colback=colorFrame, colbacktitle=colorFrame,
     coltitle=colorTextLight,
@@ -22,22 +22,22 @@
   },
   styleboxTheorem/.style={
     enhanced,
-    top=0.8mm, bottom=0.8mm, left=0.8mm, right=0.8mm,
+    boxsep=\fontScaled{2.85pt}, top=\fontScaled{2.3pt}, bottom=\fontScaled{2.3pt}, left=\fontScaled{2.3pt}, right=\fontScaled{2.3pt},
     boxrule=0.75pt,
-    arc=0mm,
+    arc=0pt,
     colframe=colorAccent!50, coltext=colorText,
     colback=colorAccentVeryLight, colbacktitle=colorAccentVeryLight,
     coltitle=colorText,
-    fuzzy shadow={0mm}{0mm}{-0.5mm}{0.2mm}{black!30!white},
+    fuzzy shadow={0pt}{0pt}{-1.42pt}{0.57pt}{black!30!white},
   },
   styleboxKey/.style={
     enhanced,
-    top=0.8mm, bottom=0.8mm, left=0.8mm, right=0.8mm,
+    boxsep=\fontScaled{2.85pt}, top=\fontScaled{2.3pt}, bottom=\fontScaled{2.3pt}, left=\fontScaled{2.3pt}, right=\fontScaled{2.3pt},
     boxrule=0.5pt,
-    arc=0mm,
+    arc=0pt,
     colframe=colorKeyFrame, coltext=colorText,
     colback=colorKeyBg,
-    fuzzy shadow={0mm}{0mm}{-0.5mm}{0.2mm}{black!30!white},
+    fuzzy shadow={0pt}{0pt}{-1.42pt}{0.57pt}{black!30!white},
     hbox,
   },
 }
@@ -79,8 +79,8 @@
 	numbers=left,
 	firstnumber=auto,
 	numberstyle=\tiny\color{colorLineNumber},
-	xleftmargin=14pt, xrightmargin=5pt,
-	framexleftmargin=1pt, framexrightmargin=1pt, framextopmargin=1pt, framexbottommargin=1pt,
+	xleftmargin=\fontScaled{14pt}, xrightmargin=\fontScaled{5pt}, numbersep=\fontScaled{10pt},
+	framesep=\fontScaled{3pt}, framexleftmargin=\fontScaled{1pt}, framexrightmargin=\fontScaled{1pt}, framextopmargin=\fontScaled{1pt}, framexbottommargin=\fontScaled{1pt},
 	breaklines=true,
 	keepspaces=true,
 	tabsize=4,
@@ -88,6 +88,7 @@
 	showstringspaces=false,
 	showtabs=false, tab={\color{colorTabCode}$\to$},
 	mathescape=true,
+  aboveskip=\fontScaled{8pt},
   belowskip=0pt,
 }
 
@@ -96,13 +97,13 @@
 % Title of code boxes
 \def\lst@maketitle#1{%
 	\hbox to\linewidth{\hfill
-		\tcbox[tcbox raise base, arc=0mm, boxrule=\lst@framerulewidth, bottomrule=0pt,
-			boxsep=0.5pt, left=1.5pt, right=1.5pt, top=1.5pt, bottom=1.5pt,
+		\tcbox[tcbox raise base, arc=0pt, boxrule=\lst@framerulewidth, bottomrule=0pt,
+			boxsep=\fontScaled{0.5pt}, left=\fontScaled{1.5pt}, right=\fontScaled{1.5pt}, top=\fontScaled{1.5pt}, bottom=\fontScaled{1.5pt},
 			colframe=colorFrameCode, colback=colorFrame, coltext=colorTextLight, fontupper=\tiny\ttfamily
 		]{\detokenize\expandafter{#1}}%
 		\hspace*{\dimexpr\lst@xrightmargin-\lst@framexrightmargin-\lst@frametextsep-\lst@framerulewidth}}% align with the box border
 	\prevdepth\z@\vskip-\lineskip}% no gap between tab and box
 
 \NewTotalTCBox{\inlineCode}{ O{} v }{verbatim, on line,
-	boxsep=2pt, left=0pt, right=0pt, top=0pt, bottom=0pt, arc=0mm, boxrule=0.75pt,
+	boxsep=\fontScaled{2pt}, left=0pt, right=0pt, top=0pt, bottom=0pt, arc=0pt, boxrule=0.75pt,
 	colframe=colorFrameCode, colback=colorBackgroundCode}{\lstinline[#1]^#2^}

@@ -23,44 +23,25 @@
 
 
 % Frames -----------------------------------------
-\let\oldsection\section
-\renewcommand{\section}[2][]{%
-  \begingroup%
-    \setbeamertemplate{background}{%
-      \begin{tikzpicture}[remember picture, overlay]%
-        \shade[top color=colorAccent, bottom color=colorAccentDark, shading angle=45]
-        (current page.north west) rectangle (current page.south east);%
-      \end{tikzpicture}}%
-    \setbeamertemplate{footline}{}%
-    \if\relax\detokenize{#1}\relax
-      \oldsection{#2}%
-    \else
-      \oldsection[#1]{#2}%
-    \fi
-  \endgroup%
+\AtBeginSection{%  % section page with dark background (must come after \metroset, which also sets \AtBeginSection)
+  {\setbeamertemplate{background}{%
+    \begin{tikzpicture}[remember picture, overlay]%
+      \shade[top color=colorAccent, bottom color=colorAccentDark, shading angle=45]
+      (current page.north west) rectangle (current page.south east);%
+    \end{tikzpicture}}%
+  \frame[plain,c,noframenumbering]{\sectionpage}}%
 }
-
-\let\oldsubsection\subsection
-
-\renewcommand{\subsection}[2][]{%
-  \begingroup%
-    \setbeamertemplate{background}{%
-      \begin{tikzpicture}[remember picture, overlay]%
-        \shade[top color=colorFrame, bottom color=colorSubSection, shading angle=45]
-        (current page.north west) rectangle (current page.south east);%
-      \end{tikzpicture}}%
-    \if\relax\detokenize{#1}\relax
-      \oldsubsection{#2}%
-    \else
-      \oldsubsection[#1]{#2}%
-    \fi
-    %
-    \begin{frame}[plain,c]%
-      \centering\vfill%
-      {\large\bfseries\color{colorAccent}#2}\par%
-      \vfill%
-    \end{frame}%
-  \endgroup%
+\AtBeginSubsection{%  % subsection page with light background
+  {\setbeamertemplate{background}{%
+    \begin{tikzpicture}[remember picture, overlay]%
+      \shade[top color=colorFrame, bottom color=colorSubSection, shading angle=45]
+      (current page.north west) rectangle (current page.south east);%
+    \end{tikzpicture}}%
+  \begin{frame}[plain,c]%
+    \centering\vfill%
+    {\large\bfseries\color{colorAccent}\insertsubsectionhead}\par%
+    \vfill%
+  \end{frame}}%
 }
 
 \newenvironment{frameBorders}{%

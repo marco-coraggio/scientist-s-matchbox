@@ -1,4 +1,9 @@
-﻿% The standard 16:9 powerpoint presentation is:
+﻿% Units used in the template:
+% - page layout (from the PowerPoint template): cm, with \convertedLength, all in this file
+% - spaces around text: pt written for 12pt, with \fontScaled (they scale with the font size)
+% - lines, borders, shadows: fixed pt
+%
+% The standard 16:9 powerpoint presentation is:
 % 960 × 540 pt or 33.867 × 19.05 cm 
 % the standard 16:9 beamer presentation is 
 % 453 × 255 pt or 16     × 9     cm 
@@ -7,6 +12,10 @@
 \newcommand{\conversionFactor}{0.471875}
 % \newcommand{\convertedLength}[1]{\conversionFactor\dimexpr#1\relax}
 \newcommand{\convertedLength}[1]{\the\dimexpr\conversionFactor\dimexpr#1\relax\relax}
+
+% Spaces around text scale with the font size (class option); lengths are written for the default 12pt
+\edef\fontScaleFactor{\strip@pt\dimexpr1em/12\relax}  % 1 at 12pt
+\newcommand{\fontScaled}[1]{\the\dimexpr\fontScaleFactor\dimexpr#1\relax\relax}
 
 \newlength{\sideMargin}
 \setlength{\sideMargin}{\convertedLength{1.5cm}}
@@ -28,3 +37,26 @@
 
 \newlength{\centerBottomMargin}
 \setlength{\centerBottomMargin}{\convertedLength{1.2cm}}
+
+% Frame title
+\newlength{\frameTitleMargin}  % above and below the title
+\setlength{\frameTitleMargin}{\convertedLength{0.3cm}}
+
+\newlength{\frameTitleBelowCorrection}  % negative: moves the content up, towards the title rule
+\setlength{\frameTitleBelowCorrection}{\convertedLength{-0.5cm}}
+
+% Title page
+\newlength{\titlePageLogoHeight}
+\setlength{\titlePageLogoHeight}{\convertedLength{4.5cm}}
+
+\newlength{\titlePageTitleHeight}
+\setlength{\titlePageTitleHeight}{\convertedLength{5cm}}
+
+\newlength{\titlePageAuthorHeight}
+\setlength{\titlePageAuthorHeight}{\convertedLength{4.5cm}}
+
+\newlength{\titlePageAuthorInstituteSkip}
+\setlength{\titlePageAuthorInstituteSkip}{\convertedLength{0.2cm}}
+
+\newlength{\titlePageInstituteDateSkip}
+\setlength{\titlePageInstituteDateSkip}{\convertedLength{0.65cm}}
